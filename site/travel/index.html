@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Travel - Mia Matyszewska</title>
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#100c16">
+	<link rel="icon" href="/icon.svg">
+	<link rel="apple-touch-icon" href="/icon.png">
+	<link rel="preload" href="/averia.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/style.css">
+	<script src="/sky.js"></script>
+</head>
+<body>
+	<div class="page" id="travel">
+		<picture>
+			<source media="(min-aspect-ratio: 2/1)" srcset="/day/travel-wide.avif">
+			<source media="(max-aspect-ratio: 2/3)" srcset="/day/travel-tall.avif">
+			<source media="(max-aspect-ratio: 1/1)" srcset="/day/travel-tablet.avif">
+			<img class="sky" src="/day/travel-mid.avif" alt="">
+		</picture>
+		<main>
+			<h1>Travel</h1>
+			<p>This page has been delayed.<br>We're sorry for any inconvenience.</p>
+		</main>
+	</div>
+	<nav id="pages">
+		<a href="/">Home</a>
+		<a href="/projects/">Projects</a>
+		<span title="Not done yet">Musings</span>
+		<span title="Not done yet">Travel</span>
+	</nav>
+	<script type="module" src="/pages.js"></script>
+	<script type="module" src="/move.js"></script>
+</body>
+</html>

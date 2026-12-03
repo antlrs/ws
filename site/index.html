@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mia Matyszewska</title>
+	<meta name="description" content="Backend Software Engineer, studying Computer Science at UCL">
+	<meta name="theme-color" content="#100c16">
+	<link rel="canonical" href="https://mia.ws/">
+
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://mia.ws/">
+	<meta property="og:title" content="Mia Matyszewska">
+	<meta property="og:description" content="Backend Software Engineer, studying Computer Science at UCL">
+	<meta property="og:image" content="https://mia.ws/og.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<link rel="icon" href="/icon.svg">
+	<link rel="apple-touch-icon" href="/icon.png">
+	<link rel="preload" href="/averia.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/style.css">
+	<script src="/sky.js"></script>
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Person",
+			"name": "Mia Matyszewska",
+			"url": "https://mia.ws/",
+			"jobTitle": "Backend Software Engineer",
+			"affiliation": { "@type": "CollegeOrUniversity", "name": "UCL" },
+			"sameAs": ["https://github.com/antlrs", "https://linkedin.com/in/antlrs"]
+		}
+	</script>
+</head>
+<body>
+	<div class="page" id="home">
+		<picture>
+			<source media="(min-aspect-ratio: 2/1)" srcset="/day/home-wide.avif">
+			<source media="(max-aspect-ratio: 2/3)" srcset="/day/home-tall.avif">
+			<source media="(max-aspect-ratio: 1/1)" srcset="/day/home-tablet.avif">
+			<img class="sky" src="/day/home-mid.avif" alt="">
+		</picture>
+		<main>
+			<h1>Mia Matyszewska</h1>
+			<p>Backend Software Engineer,<br>studying Computer Science at UCL</p>
+			<nav>
+				<a href="https://mia.ws/resume" target="_blank">Resume</a>
+				<a href="https://gh.mia.ws" target="_blank" rel="me">GitHub</a>
+				<a href="https://in.mia.ws" target="_blank" rel="me">LinkedIn</a>
+				<a href="mailto:contact@mia.ws">Email</a>
+			</nav>
+		</main>
+	</div>
+	<nav id="pages">
+		<a href="/" aria-current="page">Home</a>
+		<a href="/projects/">Projects</a>
+		<span title="Not done yet">Musings</span>
+		<span title="Not done yet">Travel</span>
+	</nav>
+	<script type="module" src="/pages.js"></script>
+	<script type="module" src="/move.js"></script>
+</body>
+</html>

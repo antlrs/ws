@@ -1,49 +1,24 @@
-# Stage 1: Build with Maven + Temurin JDK 21
-FROM maven:3.9.6-eclipse-temurin-21 AS build
+FROM alpine:3.24 AS canvas
+RUN apk add --no-cache npm
+WORKDIR /ws
+COPY package.json .
+RUN npm install
 
-WORKDIR /app
+FROM alpine:3.24
+RUN apk add --no-cache nodejs libavif-apps
+WORKDIR /ws
+COPY --from=canvas /ws/node_modules node_modules
+COPY server.js .
+COPY draw draw
+COPY site site
 
-# Leverage Docker cache by copying pom.xml separately
-COPY pom.xml ./
-RUN mvn dependency:go-offline -B
+VOLUME /day
 
-# Now copy the source code
-COPY src ./src
-
-# Build the JAR (skip tests for speed)
-RUN mvn package -DskipTests -B
-
-# Stage 2: Runtime with Temurin JRE 21 (slim)
-FROM eclipse-temurin:21-jre
-
-WORKDIR /app
-
-# Install CA certificates and sync with Java truststore
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends ca-certificates && \
-    update-ca-certificates && \
-    # Import all system CA certificates into Java's truststore
-    for cert in /etc/ssl/certs/*.pem; do \
-        [ -f "$cert" ] || continue; \
-        alias=$(basename "$cert" .pem); \
-        keytool -importcert -noprompt \
-            -keystore $JAVA_HOME/lib/security/cacerts \
-            -storepass changeit \
-            -alias "$alias" \
-            -file "$cert" 2>/dev/null || true; \
-    done && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+CMD ["node", "server.js"]
 
 LABEL internal-port="8080"
 
 LABEL phoenix.source.master="mia.ws"
 LABEL phoenix.source.staging="ws-staging.mimi.pet"
 
-# Copy the built JAR from build stage
-COPY --from=build /app/target/*.jar ./app.jar
-
 EXPOSE 8080
-
-# Run the app
-ENTRYPOINT ["java", "-jar", "app.jar"]

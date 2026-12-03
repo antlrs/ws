@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Page not found</title>
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#100c16">
+	<link rel="icon" href="/icon.svg">
+	<link rel="stylesheet" href="/style.css">
+	<style>
+		html main {
+			top: 12vh;
+		}
+
+		p {
+			text-wrap: balance;
+		}
+
+		@media (orientation: portrait) {
+			html main {
+				top: calc(var(--sea) + 13vh);
+			}
+		}
+	</style>
+	<script src="/sky.js"></script>
+</head>
+<body>
+	<canvas></canvas>
+	<main>
+		<h1>You found a deer</h1>
+		<p>Not the page you were looking for, though.</p>
+		<nav>
+			<a href="/">Back home</a>
+		</nav>
+	</main>
+	<script src="/chalk.js"></script>
+	<script src="/meadow.js"></script>
+</body>
+</html>

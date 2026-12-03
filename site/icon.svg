@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<filter id="chalk" x="-30%" y="-30%" width="160%" height="160%">
+		<feTurbulence type="fractalNoise" baseFrequency=".25 .9" numOctaves="3"/>
+		<feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 0 0 0 -5"/>
+		<feComposite in="SourceGraphic" operator="in"/>
+	</filter>
+	<g stroke-width="6">
+		<g id="a" stroke-linecap="round">
+			<path d="M12 4.8L27 4" stroke="#6a529c"/>
+			<path d="M4.5 12.5L21 11.5" stroke="#ad7995"/>
+			<path d="M10 20.4L27.5 19" stroke="#ffa88c"/>
+			<path d="M5 28L19 27.2" stroke="#ffbfa7"/>
+		</g>
+	</g>
+	<use href="#a" stroke-width="7.4" filter="url(#chalk)"/>
+</svg>

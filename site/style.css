@@ -1,0 +1,238 @@
+@font-face {
+	font-family: Averia;
+	src: url(averia.woff2);
+	font-display: block;
+}
+
+* {
+	margin: 0;
+	box-sizing: border-box;
+}
+
+/* swiping sideways turns the page instead of going back */
+html {
+	overscroll-behavior-x: none;
+}
+
+body {
+	background: #100c16;
+	color: #f8ece3;
+	font: clamp(17px, 4px + 1.65vh, 28px)/1.6 Averia, serif;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.sky, canvas {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	height: 100dvh;
+}
+
+/* the second number is the horizon, so it stays where it is however much gets cut off */
+.sky {
+	object-fit: cover;
+	object-position: 50% 79%;
+}
+
+#travel .sky {
+	object-position: 50% 74%;
+}
+
+.place {
+	display: none;
+}
+
+main {
+	position: absolute;
+	width: 24em;
+	top: 31vh;
+	left: max(8vw, 28px);
+}
+
+h1 {
+	color: #fff6ec;
+	font-size: 2.45em;
+	font-weight: 400;
+	line-height: 1.2;
+	margin-bottom: .3em;
+	white-space: nowrap;
+}
+
+nav {
+	margin-top: 1.4em;
+	display: flex;
+	gap: 1.5em;
+}
+
+#pages {
+	position: fixed;
+	left: max(8vw, 28px);
+	bottom: 4.5vh;
+	margin: 0;
+}
+
+#pages span {
+	color: #a098a4;
+	cursor: default;
+}
+
+ul {
+	list-style: none;
+	padding: 0;
+}
+
+li {
+	margin-bottom: .35em;
+}
+
+#projects li {
+	white-space: nowrap;
+}
+
+#projects li a {
+	display: inline-block;
+	width: 5.2em;
+}
+
+a {
+	color: #ffe3c8;
+	text-decoration: none;
+}
+
+a:hover, a:focus-visible, [aria-current] {
+	text-decoration: underline 1px;
+	text-underline-offset: .3em;
+}
+
+/* the photos start where the words end */
+#travel main {
+	width: fit-content;
+}
+
+@media (orientation: portrait) {
+	/* name just above the horizon, the rest just below */
+	main {
+		top: calc(var(--sea, 70dvh) - 2.5em);
+	}
+
+	h1 {
+		margin-bottom: .35em;
+	}
+
+	/* here it's all in the water */
+	#travel main {
+		top: calc(var(--sea, 66dvh) + 3vh);
+	}
+
+	#projects main {
+		top: calc(var(--sea, 58dvh) + 3vh);
+	}
+
+	.sky {
+		object-position: 50% 70%;
+	}
+
+	#travel .sky, .place img {
+		object-position: 50% 66%;
+	}
+
+	#projects .sky {
+		object-position: 50% 58%;
+	}
+
+	/* you scroll through the places */
+	body:has(#travel) {
+		height: auto;
+		overflow: hidden auto;
+	}
+
+	body:has(#travel) #pages {
+		position: absolute;
+	}
+
+	#travel {
+		padding-top: 100dvh;
+	}
+
+	#travel .sky {
+		position: absolute;
+	}
+
+	.page canvas {
+		display: none;
+	}
+
+	.place {
+		position: relative;
+		z-index: 0;
+		display: flex;
+		align-items: end;
+		height: 100vh;
+		padding: 12vh 26px;
+		font-size: 2em;
+		color: #fff6ec;
+	}
+
+	.place img {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+/* phones on their side */
+@media (max-height: 480px) {
+	main {
+		top: 27vh;
+		font-size: 15px;
+	}
+
+	#travel main, #projects main {
+		top: 4vh;
+	}
+
+	#pages {
+		font-size: 15px;
+	}
+
+	nav {
+		margin-top: .5em;
+	}
+}
+
+@media (max-width: 600px) {
+	main {
+		width: auto;
+		left: 26px;
+		right: 26px;
+	}
+
+	h1 {
+		font-size: 2em;
+	}
+
+	nav {
+		flex-wrap: wrap;
+		gap: .4em 1.4em;
+	}
+
+	#projects ul {
+		font-size: min(1em, 4.5vw); /* one line each, down to the narrowest phones */
+	}
+
+	#projects li a {
+		width: 4.6em;
+	}
+
+	#pages {
+		left: 26px;
+		top: 16px;
+		bottom: auto;
+	}
+}

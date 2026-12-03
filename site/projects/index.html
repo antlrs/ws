@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Projects - Mia Matyszewska</title>
+	<meta name="description" content="Things Mia Matyszewska has built">
+	<meta name="theme-color" content="#100c16">
+	<link rel="canonical" href="https://mia.ws/projects/">
+
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://mia.ws/projects/">
+	<meta property="og:title" content="Projects - Mia Matyszewska">
+	<meta property="og:description" content="Things Mia Matyszewska has built">
+	<meta property="og:image" content="https://mia.ws/og.png">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<link rel="icon" href="/icon.svg">
+	<link rel="apple-touch-icon" href="/icon.png">
+	<link rel="preload" href="/averia.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/style.css">
+	<script src="/sky.js"></script>
+</head>
+<body>
+	<div class="page" id="projects">
+		<picture>
+			<source media="(min-aspect-ratio: 2/1)" srcset="/day/projects-wide.avif">
+			<source media="(max-aspect-ratio: 2/3)" srcset="/day/projects-tall.avif">
+			<source media="(max-aspect-ratio: 1/1)" srcset="/day/projects-tablet.avif">
+			<img class="sky" src="/day/projects-mid.avif" alt="">
+		</picture>
+		<canvas></canvas> <!-- poseidon: photo by dornum72, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Kopenhagen_Mai_2009_PD_294.JPG -->
+		<main>
+			<h1>Projects</h1>
+			<ul>
+				<li><a href="https://gh.mia.ws/poseidon-core" target="_blank" data-place="poseidon">Poseidon</a> Automated Deployment System</li>
+				<li><a href="https://gh.mia.ws/phoenix-core" target="_blank" data-place="phoenix">Phoenix</a> Dynamic Reverse Proxy</li>
+			</ul>
+		</main>
+	</div>
+	<nav id="pages">
+		<a href="/">Home</a>
+		<a href="/projects/" aria-current="page">Projects</a>
+		<span title="Not done yet">Musings</span>
+		<span title="Not done yet">Travel</span>
+	</nav>
+	<script type="module" src="/pages.js"></script>
+	<script type="module" src="/move.js"></script>
+</body>
+</html>
