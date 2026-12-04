@@ -8,7 +8,8 @@ const types = {
 
 async function answer(req, res, url, status) {
 	const path = new URL(url, 'http://x').pathname // this takes any .. out
-	const file = (path.startsWith('/day/') ? day + path.slice(4) : 'site' + path) + (path.endsWith('/') ? 'index.html' : '')
+	const trans = req.headers['x-forwarded-host'] == 'tfem.dev'
+	const file = (path.startsWith('/day/') ? day + (trans ? '/trans' : '') + path.slice(4) : 'site' + path) + (path.endsWith('/') ? 'index.html' : '')
 	const info = await fs.stat(file), tag = `W/"${info.size}-${info.mtimeMs}"`, type = types[file.split('.').pop()] || 'application/octet-stream'
 	// browsers keep files but ask if they changed. without private cloudflare turns it into 4 hours
 	res.setHeader('Cache-Control', 'private, no-cache')
@@ -17,7 +18,10 @@ async function answer(req, res, url, status) {
 	res.setHeader('ETag', tag)
 	if (status == 200 && req.headers['if-none-match'] == tag) return res.writeHead(304).end()
 
-	const body = await fs.readFile(file), gzip = /text|json|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'])
+	let body = await fs.readFile(file)
+	const gzip = /text|json|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'])
+	// its own link preview
+	if (trans && file.endsWith('.html')) body = `${body}`.replace(/(og:(url|image)" content="https:\/\/)mia.ws/g, '$1tfem.dev').replace('og.png', 'trans.png')
 	res.statusCode = status
 	res.setHeader('Content-Type', type)
 	if (gzip) res.setHeader('Content-Encoding', 'gzip')
@@ -35,11 +39,15 @@ function morning() {
 	return t + 1000
 }
 
+let skies = ['today', 'trans']
 function draw() {
 	const next = morning()
 	// on its own, so the pages stay quick and its memory is free again afterwards
-	spawn('nice', ['-n', '19', 'node', 'draw/draw.js'], { stdio: 'inherit' })
-		.on('exit', code => setTimeout(draw, code == 0 ? next - Date.now() : 6e5))
+	spawn('nice', ['-n', '19', 'node', 'draw/draw.js', ...skies], { stdio: 'inherit' })
+		.on('exit', code => {
+			if (code == 0) skies = ['today'] // the trans one never changes
+			setTimeout(draw, code == 0 ? next - Date.now() : 6e5)
+		})
 }
 draw()
 

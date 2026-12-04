@@ -2,8 +2,9 @@
 const fs = require('fs'), vm = require('vm'), { Canvas } = require('@napi-rs/canvas')
 const { past, brighten, save } = require('./hdr')
 
-const [page, shape, now] = process.argv.slice(2)
+const [page, shape, now, colours] = process.argv.slice(2)
 Date.now = () => +now // so they all get the same colours, also when midnight is in between
+globalThis.trans = colours == 'trans'
 
 // the chalk is the same as on the 404, so it comes from there
 globalThis.OffscreenCanvas = Canvas

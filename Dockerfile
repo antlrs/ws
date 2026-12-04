@@ -19,6 +19,7 @@ CMD ["node", "server.js"]
 LABEL internal-port="8080"
 
 LABEL phoenix.source.master="mia.ws"
+LABEL phoenix.alias.master="tfem.dev"
 LABEL phoenix.source.staging="ws-staging.mimi.pet"
 
 EXPOSE 8080

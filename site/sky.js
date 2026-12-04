@@ -41,7 +41,9 @@ const now = new Date(Date.now()), hour = now.toLocaleString('en-GB', { hour: 'nu
 const summer = hour != now.getUTCHours(), day = Math.floor((now - (summer ? 4 : 5) * 36e5) / 864e5), week = Math.floor(day / 7), turn = order(week)
 if (turn[0] == order(week - 1).pop()) [turn[0], turn[1]] = [turn[1], turn[0]] // not the same one two days in a row
 
-const today = turn[day % 7], look = skies[today]
+// tfem.dev is always trans. the server says so itself when it draws that one
+const flag = { ...colours('#12142c', '#3d3a5e', '#5bcefa', '#f5a9b8', '#ffffff'), glow: .24, stripes: ['#5bcefa', '#f5a9b8', '#ffffff', '#f5a9b8', '#5bcefa'] }
+const today = turn[day % 7], look = globalThis.trans ?? location.hostname == 'tfem.dev' ? flag : skies[today]
 
 if (globalThis.document) { // the server only wants the colours
 	document.querySelector('meta[name=theme-color]').content = look.sky[0]

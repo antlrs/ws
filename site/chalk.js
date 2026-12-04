@@ -122,6 +122,13 @@ function size(w, h) {
 	tall = H > W
 }
 
+// stripes from the top to the horizon that run into each other, only the trans sky has them
+function stripe(d) {
+	const s = look.stripes, p = clamp(d) * (s.length - 1), i = Math.min(p | 0, s.length - 2)
+	return blend(s[i], s[i + 1], Math.round((p - i) * 4) / 4)
+}
+const glowing = (tone, d) => !look.stripes ? look.lit[tone] : tone == 4 ? blend(stripe(d), '#ffffff', .25) : blend(look.sky[0], stripe(d), [.5, .7, .85, 1][tone])
+
 // every stroke twice, once dark and once as if something bright is next to it. from is how far along the shore we are
 function clouds(words, { to = sea, n = W * H / 520, from = 0 } = {}) {
 	const c = sky = layer(W, to), f = c.createLinearGradient(0, 0, 0, sea)
@@ -149,26 +156,29 @@ function clouds(words, { to = sea, n = W * H / 520, from = 0 } = {}) {
 		const x = rr(-60, W + 60), y = rr(-10, to - 4), d = Math.min(1, y / sea), q = quiet(x, y)
 		const c = fbm((x + from) / 700 + 3, (y + (x + from) * .05) / 95 + 8, 3) - .5
 		const w = rr(3, 9) * (1.15 - d * .5), len = rr(50, 260) * (1.1 - d * .3)
+		// the stripes wander up and down, and every stroke strays a bit
+		const s = d + (fbm((x + from) / 600 + 9, y / 170 + 4, 2) - .5) * .7 + (hash(i, 77) - .5) * .2
+		const striped = k => blend(dark, stripe(s), .12 + k * .42)
 		if (c < 0) {
-			if (rnd() < .2) mark(sky, i, x, y, len, w, dim(blend(...look.thin, d * d), x, y), .3 * q, .05)
-			if (rnd() < .35) mark(lit, i, x, y, len, w, look.lit[0], .3 * q, .05)
+			if (rnd() < .2) mark(sky, i, x, y, len, w, dim(look.stripes ? striped(0) : blend(...look.thin, d * d), x, y), .3 * q, .05)
+			if (rnd() < .35) mark(lit, i, x, y, len, w, glowing(0, s), .3 * q, .05)
 			continue
 		}
 		const k = clamp(c * 5.5 + rr(-.15, .15))
-		const shade = (k, d) => blend(blend(look.thick[0], look.thick[1], k), look.thick[2], d ** 3 * .75)
+		const shade = (k, d) => look.stripes ? striped(k) : blend(blend(look.thick[0], look.thick[1], k), look.thick[2], d ** 3 * .75)
 		const tone = k > .7 ? 4 : k > .35 ? 3 : 2
 		if (k > .4 && i % 3 == 0) { // some stay loose, so they can move
 			const patch = 'c' + Math.floor(x / 150 / U) + ',' + Math.floor(y / 45 / U)
-			loose.push({ id: i, patch, x, y, len, w, q, dark: dim(shade(Math.round(k * 4) / 4, Math.round(d * 5) / 5), x, y), tone })
+			loose.push({ id: i, patch, x, y, len, w, q, dark: dim(shade(Math.round(k * 4) / 4, Math.round(d * 5) / 5), x, y), tone, s })
 			continue
 		}
 		mark(sky, i, x, y, len, w, dim(shade(k, d), x, y), (.3 + k * .5) * q, .05)
 		if (k > .3) { // a glow underneath, so the gaps aren't black
 			lit.globalCompositeOperation = 'destination-over'
-			mark(lit, i, x, y, len, w * 1.7, look.lit[1], .8 * q, .05)
+			mark(lit, i, x, y, len, w * 1.7, glowing(1, s), .8 * q, .05)
 			lit.globalCompositeOperation = 'source-over'
 		}
-		mark(lit, i, x, y, len, w, look.lit[tone], (.35 + k * .5) * q, .05)
+		mark(lit, i, x, y, len, w, glowing(tone, s), (.35 + k * .5) * q, .05)
 	}
 	mask = layer(W >> 3, H >> 3)
 }
@@ -231,7 +241,7 @@ function drawSky(g) {
 	glow.globalCompositeOperation = 'copy'
 	glow.drawImage(lit.canvas, 0, 0)
 	glow.globalCompositeOperation = 'source-over'
-	moving(glow, s => look.lit[s.tone], s => .7 * s.q)
+	moving(glow, c => glowing(c.tone, c.s), s => .7 * s.q)
 	glow.globalCompositeOperation = 'destination-in'
 	glow.drawImage(mask.canvas, 0, 0, W, H)
 	g.drawImage(glow.canvas, 0, 0)
